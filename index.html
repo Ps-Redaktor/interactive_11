@@ -1,0 +1,205 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosis in 60 Seconds</title>
+  <style>
+    :root {
+      --primary: #0b1e33;
+      --secondary: #475569;
+      --accent: #3b82f6;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --highlight: #f8fafc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--primary);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      background: var(--card-bg);
+      max-width: 850px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-bottom: 25px;
+    }
+
+    header {
+      margin-bottom: 25px;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 15px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 15px;
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      background: var(--highlight);
+    }
+
+    tbody td {
+      padding: 16px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Column Styles */
+    .question-cell {
+      width: 35%;
+      font-weight: 500;
+    }
+
+    .answer-cell {
+      width: 30%;
+    }
+
+    .plan-cell {
+      width: 35%;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .diagnosis-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    .icon {
+      font-size: 1.1rem;
+    }
+
+    /* Controls */
+    .controls {
+      width: 100%;
+      max-width: 850px;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 30px;
+    }
+
+    .btn-download {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-download:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .controls { display: none; }
+      .container { box-shadow: none; border: none; padding: 0; width: 100%; }
+      th { background: #eee !important; color: #000 !important; }
+      td { border-bottom: 1px solid #ddd !important; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 15px; overflow-x: auto; }
+      table { min-width: 500px; }
+      h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Diagnosis in 60 seconds</h1>
+    </header>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Question / Action</th>
+          <th>Answer (Yes)</th>
+          <th>Action Plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="question-cell">Press the free edge. Does it bend?</td>
+          <td class="answer-cell">
+            <div class="diagnosis-tag">
+              <span class="icon">🌀</span> <strong>Soft</strong>
+            </div>
+          </td>
+          <td class="plan-cell">Hard base / Polygel</td>
+        </tr>
+        <tr>
+          <td class="question-cell">Look from the side. Is it thin?</td>
+          <td class="answer-cell">
+            <div class="diagnosis-tag">
+              <span class="icon">🍷</span> <strong>Thin</strong>
+            </div>
+          </td>
+          <td class="plan-cell">Rubber base + Gel</td>
+        </tr>
+        <tr>
+          <td class="question-cell">Examine the edge. Is it peeling?</td>
+          <td class="answer-cell">
+            <div class="diagnosis-tag">
+              <span class="icon">📚</span> <strong>Peeling</strong>
+            </div>
+          </td>
+          <td class="plan-cell">Adhesive + Edge sealing</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="controls">
+    <button class="btn-download" onclick="window.print()">
+      Download (PDF)
+    </button>
+  </div>
+
+</body>
